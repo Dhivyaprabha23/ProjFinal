@@ -1,0 +1,54 @@
+﻿@model InvestmentPortfolioApp.Models.Asset
+
+@{
+    ViewData["Title"] = "Add Asset to Portfolio";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Add Asset to Portfolio</h2>
+
+    <form asp-action="AddAsset" method="post">
+        <div class="mb-3">
+            <label asp-for="PortfolioId" class="form-label">Portfolio ID</label>
+            <input asp-for="PortfolioId" class="form-control" />
+            <span asp-validation-for="PortfolioId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AssetName" class="form-label">Asset Name</label>
+            <input asp-for="AssetName" class="form-control" />
+            <span asp-validation-for="AssetName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AssetType" class="form-label">Asset Type</label>
+            <select asp-for="AssetType" class="form-select">
+                <option value="">-- Select Type --</option>
+                <option value="Stock">Stock</option>
+                <option value="Bond">Bond</option>
+                <option value="MutualFund">Mutual Fund</option>
+            </select>
+            <span asp-validation-for="AssetType" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Quantity" class="form-label">Quantity</label>
+            <input asp-for="Quantity" class="form-control" />
+            <span asp-validation-for="Quantity" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PurchasePrice" class="form-label">Purchase Price</label>
+            <input asp-for="PurchasePrice" class="form-control" />
+            <span asp-validation-for="PurchasePrice" class="text-danger"></span>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary">Add Asset</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

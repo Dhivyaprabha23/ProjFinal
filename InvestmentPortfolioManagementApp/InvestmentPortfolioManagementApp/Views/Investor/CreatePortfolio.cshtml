@@ -1,0 +1,35 @@
+﻿@model InvestmentPortfolioApp.Models.Portfolio
+@{
+    ViewData["Title"] = "Create Portfolio";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm p-4">
+                <h3 class="mb-4 text-center">Create New Portfolio</h3>
+
+                <form asp-action="CreatePortfolio" asp-controller="Investor" method="post">
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+              
+
+                    <div class="mb-3">
+                        <label asp-for="PortfolioName" class="form-label">Portfolio Name</label>
+                        <input asp-for="PortfolioName" class="form-control" />
+                        <span asp-validation-for="PortfolioName" class="text-danger"></span>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary w-50">Create Portfolio</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

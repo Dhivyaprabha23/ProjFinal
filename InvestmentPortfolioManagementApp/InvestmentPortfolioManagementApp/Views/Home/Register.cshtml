@@ -1,0 +1,56 @@
+﻿@using InvestmentPortfolioApp.Models
+@model InvestmentPortfolioApp.Models.User
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Create a New Account</h2>
+
+    <form asp-action="Register" method="post" class="row g-3">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="col-md-6">
+            <label asp-for="UserName" class="form-label">Username</label>
+            <input asp-for="UserName" class="form-control" />
+            <span asp-validation-for="UserName" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="Password" class="form-label">Password</label>
+            <input asp-for="Password" type="password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+            <small class="text-muted">Password will be cleared if registration fails for security.</small>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="Email" class="form-label">Email</label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="Role" class="form-label">User Type</label>
+            <select asp-for="Role" asp-items="Html.GetEnumSelectList<Role>()" class="form-select"></select>
+            <span asp-validation-for="Role" class="text-danger"></span>
+        </div>
+
+        <div class="col-12 text-center">
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+            <div class="mt-2">
+                <a href="/Home/Login" class="btn btn-link">Already have an account?</a>
+            </div>
+        </div>
+    </form>
+
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert alert-warning mt-3 text-center">
+            @ViewBag.Message
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

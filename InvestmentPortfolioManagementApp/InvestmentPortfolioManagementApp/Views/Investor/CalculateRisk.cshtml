@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Calculate Risk";
+}
+
+<h2>Calculate Portfolio Risk</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<form asp-action="CalculateRisk" method="post">
+    <div class="form-group">
+        <label for="portfolioId">Enter Portfolio ID:</label>
+        <input type="number" name="portfolioId" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-warning mt-2">Calculate Risk</button>
+</form>

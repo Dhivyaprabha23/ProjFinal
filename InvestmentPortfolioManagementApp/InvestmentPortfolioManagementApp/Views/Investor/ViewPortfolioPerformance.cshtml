@@ -1,0 +1,69 @@
+﻿@{
+    ViewData["Title"] = "Portfolio Performance";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2>Portfolio Performance</h2>
+    <table class="table table-bordered table-hover" id="portfolioTable">
+        <thead class="table-light">
+            <tr>
+                <th>Asset Name</th>
+                <th>Type</th>
+                <th>Quantity</th>
+                <th>Purchase Price</th>
+                <th>Current Value</th>
+                <th>Profit / Loss</th>
+                <th>Last Updated</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <div id="errorMessage" class="alert alert-danger d-none"></div>
+</div>
+
+@section Scripts {
+    <script>
+        const portfolioId = @ViewBag.PortfolioId;
+
+          fetch(`/api/performanceapi/portfolio/${portfolioId}`)
+
+        .then(async res => {
+            if (!res.ok) {
+                const errorText = await res.text(); // Read raw text safely
+                throw new Error(errorText || `HTTP error! status: ${res.status}`);
+            }
+            return res.json(); // Only parse if response is OK
+        })
+        .then(data => {
+            if (!Array.isArray(data) || data.length === 0) {
+                document.getElementById("errorMessage").textContent = "No performance data available.";
+                document.getElementById("errorMessage").classList.remove("d-none");
+                return;
+            }
+
+            const tbody = document.querySelector("#portfolioTable tbody");
+            data.forEach(perf => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${perf.assetName}</td>
+                    <td>${perf.type}</td>
+                    <td>${perf.quantity}</td>
+                    <td>${perf.purchasePrice.toFixed(2)}</td>
+                    <td>${perf.currentValue.toFixed(2)}</td>
+                    <td class="${perf.profitLoss >= 0 ? 'text-success' : 'text-danger'}">
+                        ${perf.profitLoss.toFixed(2)}
+                    </td>
+                    <td>${new Date(perf.lastUpdatedDate).toLocaleString()}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        })
+        .catch(error => {
+            document.getElementById("errorMessage").textContent = error.message;
+            document.getElementById("errorMessage").classList.remove("d-none");
+            console.error("Fetch error:", error);
+        });
+
+    </script>
+}

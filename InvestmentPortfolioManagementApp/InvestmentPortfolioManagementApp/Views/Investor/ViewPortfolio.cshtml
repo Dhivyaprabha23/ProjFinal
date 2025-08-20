@@ -1,0 +1,56 @@
+﻿@model List<InvestmentPortfolioApp.Models.Portfolio>
+
+<h2>Your Portfolios</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+else if (Model != null && Model.Count > 0)
+{
+    foreach (var portfolio in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-header">
+                <p><strong>Portfolio ID:</strong> @portfolio.PortfolioId</p>
+                <p><strong>@portfolio.PortfolioName</strong></p>
+                <p><strong>Created on:</strong> @portfolio.CreationDate.ToShortDateString()</p>
+            </div>
+            <div class="card-body">
+                <h5>Assets</h5>
+                @if (portfolio.Assets != null && portfolio.Assets.Count > 0)
+                {
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Name</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var asset in portfolio.Assets)
+                            {
+                                <tr>
+                                    <td>@asset.AssetType</td>
+                                    <td>@asset.AssetName</td>
+                                    <td>@asset.Quantity</td>
+                                    <td>@asset.PurchasePrice.ToString("C")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p>No assets found in this portfolio.</p>
+                }
+            </div>
+        </div>
+    }
+}
+else
+{
+    <p>No portfolios available.</p>
+}

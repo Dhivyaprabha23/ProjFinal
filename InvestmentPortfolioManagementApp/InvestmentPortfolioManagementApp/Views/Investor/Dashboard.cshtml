@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Investor Dashboard";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Investor Dashboard</h2>
+    <p class="text-center">Welcome, @ViewBag.Username! Use the options below to manage your investments.</p>
+
+    <div class="row mt-4">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Portfolio Management</h5>
+                    <p class="card-text">Create and view your investment portfolios.</p>
+                    <a href="/Investor/CreatePortfolio" class="btn btn-primary">Create Portfolio</a>
+                    <a href="/Investor/ViewPortfolio" class="btn btn-outline-primary mt-2">View Portfolio</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Asset Management</h5>
+                    <p class="card-text">Add and manage assets within your portfolios.</p>
+                    <a href="/Investor/AddAsset" class="btn btn-success">Add Asset</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Performance Tracking</h5>
+                    <p class="card-text">Track the performance of your assets and portfolios.</p>
+                    <a href="/Investor/ViewPortfolioPerformance" class="btn btn-info">View Portfolio Performance</a>
+                    <a href="/Investor/ViewAssetPerformance" class="btn btn-info">View Asset Performance</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Risk Analysis</h5>
+                    <p class="card-text">Analyze the risk level of your investment portfolios.</p>
+                    <a href="/Investor/CalculateRisk" class="btn btn-warning">View Risk</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

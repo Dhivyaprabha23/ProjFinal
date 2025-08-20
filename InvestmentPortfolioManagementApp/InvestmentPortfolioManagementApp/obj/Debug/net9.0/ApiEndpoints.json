@@ -1,0 +1,34 @@
+[
+  {
+    "ContainingType": "InvestmentPortfolioApp.Controllers.Api.PerformanceApiController",
+    "Method": "GetAssetPerformance",
+    "RelativePath": "api/PerformanceApi/asset/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "InvestmentPortfolioApp.Controllers.Api.PerformanceApiController",
+    "Method": "GetPortfolioPerformance",
+    "RelativePath": "api/PerformanceApi/portfolio/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

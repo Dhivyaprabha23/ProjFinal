@@ -1,0 +1,25 @@
+﻿@model InvestmentPortfolioApp.Models.Risk
+
+@{
+    ViewData["Title"] = "Risk Analysis";
+}
+
+<h2>Risk Analysis</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-info">@ViewBag.Message</div>
+}
+else
+{
+    <table class="table table-bordered">
+        <tr><th>Portfolio ID</th><td>@Model.PortfolioId</td></tr>
+        <tr><th>Risk Level</th><td>@Model.RiskLevel</td></tr>
+        <tr><th>Analysis Date</th><td>@Model.AnalysisDate.ToShortDateString()</td></tr>
+    </table>
+}

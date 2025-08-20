@@ -1,0 +1,67 @@
+﻿@{
+    ViewData["Title"] = "Asset Performance";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2>Asset Performance</h2>
+    <div id="assetCard" class="card shadow-sm d-none">
+        <div class="card-header bg-primary text-white" id="assetName"></div>
+        <div class="card-body">
+            <table class="table table-bordered table-striped" id="assetDetailsTable">
+                <thead class="table-light">
+                    <tr>
+                        <th>Metric</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody id="assetDetails"></tbody>
+            </table>
+        </div>
+    </div>
+    <div id="errorMessage" class="alert alert-danger d-none"></div>
+</div>
+
+@section Scripts {
+    <script>
+        const assetId = @ViewBag.AssetId;
+        fetch(`/api/PerformanceApi/asset/${assetId}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) {
+                    document.getElementById("errorMessage").textContent = data.error;
+                    document.getElementById("errorMessage").classList.remove("d-none");
+                    return;
+                }
+
+                const typeMap = { 0: "Stock", 1: "Bond", 2: "Mutual Fund" };
+                document.getElementById("assetName").textContent = `${data.asset.assetName} (${typeMap[data.asset.assetType] || "Unknown"})`;
+
+                const details = [
+                    { label: "Quantity", value: data.asset.quantity },
+                    { label: "Purchase Price", value: `₹${data.asset.purchasePrice.toFixed(2)}` },
+                    { label: "Current Value", value: `₹${data.currentValue.toFixed(2)}` },
+                    { label: "Profit / Loss", value: `₹${data.profitLoss.toFixed(2)}`, class: data.profitLoss >= 0 ? "text-success" : "text-danger" },
+                    { label: "Last Updated", value: new Date(data.lastUpdatedDate).toLocaleString() }
+                ];
+
+                const tbody = document.getElementById("assetDetails");
+                tbody.innerHTML = ""; // Clear previous rows
+
+                details.forEach(d => {
+                    const row = document.createElement("tr");
+                    row.innerHTML = `
+                        <td><strong>${d.label}</strong></td>
+                        <td class="${d.class || ""}">${d.value}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+
+                document.getElementById("assetCard").classList.remove("d-none");
+            })
+            .catch(err => {
+                document.getElementById("errorMessage").textContent = "Failed to load asset data.";
+                document.getElementById("errorMessage").classList.remove("d-none");
+            });
+    </script>
+}
