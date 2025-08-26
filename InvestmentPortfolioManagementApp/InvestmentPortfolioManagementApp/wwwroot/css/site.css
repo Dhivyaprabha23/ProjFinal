@@ -29,3 +29,70 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Investment theme */
+:root {
+  --brand-primary: #0d6efd;
+  --brand-accent: #00b894;
+  --brand-dark: #0b1b2b;
+  --brand-overlay: rgba(11, 27, 43, 0.45);
+  --surface: #ffffff;
+  --surface-elev: rgba(255, 255, 255, 0.88);
+  --text-color: #212529;
+  --muted: #6c757d;
+}
+
+body.theme-investment {
+  color: var(--text-color);
+  background-image: linear-gradient(var(--brand-overlay), var(--brand-overlay)), url('/Images/p1.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.theme-investment .navbar {
+  padding: 12px 20px;
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  backdrop-filter: saturate(120%) blur(4px);
+  -webkit-backdrop-filter: saturate(120%) blur(4px);
+}
+
+.theme-investment .navbar-brand {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--brand-primary);
+  transition: color 0.3s ease;
+}
+.theme-investment .navbar-brand:hover {
+  color: #0a58ca;
+}
+.theme-investment .nav-link {
+  font-weight: 500;
+  padding: 8px 12px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.theme-investment .nav-link:hover {
+  background-color: rgba(13, 110, 253, 0.08);
+  color: var(--brand-primary);
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.theme-investment main {
+  background-color: var(--surface-elev);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 30px;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.theme-investment footer {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--muted);
+  border-top: 0.5px solid rgba(222, 226, 230, 0.8);
+  text-align: center;
+}
